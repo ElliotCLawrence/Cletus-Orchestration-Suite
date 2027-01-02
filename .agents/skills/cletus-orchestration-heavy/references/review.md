@@ -4,7 +4,26 @@
 
 The Designer publishes one version with acceptance IDs. For small changes, review the short design in the ticket. Batch related tickets into a single design when they share a contract. Avoid separate rounds for unchanged parts of an already approved design.
 
-Send the same snapshot to fresh read-only reviewers, one per selected platform under all, or one independent reviewer under independent. Cover every focus below even with fewer reviewers. Run in waves within the authorized limit. Ask each to check whether the design solves the user problem and to focus on a distinct angle. Withhold other opinions until each returns its own assessment.
+### How many reviewers
+
+Under the **recommended** setting the designer suggests a number and the lead confirms it. Under **all** every selected platform reviews, and under **independent** one reviewer does.
+
+| Reviewers | When |
+| --- | --- |
+| 1 | The default. Contained work that follows existing patterns and is easy to undo |
+| 2 | A new system, a shared interface, stored data or a migration, or a user journey that changes a lot |
+| 3 | Security, privacy, payments, possible data loss, or a decision that is very expensive to reverse |
+
+- Take the highest row that applies, up to the number of selected platforms. More reviewers than the risk calls for only adds cost.
+- The lead checks the suggestion against this table. It may go higher freely. To go below the table, ask the user.
+- Never go below one completed review, even when the user waives the others. The designer never reviews its own design.
+- Each reviewer is on a different platform. Start with platforms other than the designer's.
+- If a reviewer finds a risk from a higher row, add the missing reviewers for that version.
+- Tell the user the number and the reason when you present the plan. A number the user asks for wins, but never below one.
+
+### Running the review
+
+Send the same snapshot to that many fresh read-only reviewers. Cover every focus below even with fewer reviewers. Run in waves within the authorized limit. Ask each to check whether the design solves the user problem and to focus on a distinct angle. Withhold other opinions until each returns its own assessment.
 
 | Platform | Initial focus | Example review question |
 | --- | --- | --- |
@@ -30,4 +49,4 @@ Keep reviewers read-only. Route edits to the builder. Review the updated diff af
 
 ## Example sequence
 
-Claude Code drafts design v1. A separate Claude Code reviewer, Codex and AGY examine v1 concurrently. The lead consolidates findings and obtains the user's approval for the new system. Codex builds the storage layer. Claude Code builds the editor. They review each other's patches in separate review sessions. AGY exercises the integrated journey. Codex reviews any automated tests AGY writes. The Release Engineer prepares a candidate and asks before acting. The Learner offers a specific lesson for approval.
+Claude Code drafts design v1 for a new system and recommends two reviewers. The lead agrees. Codex and AGY examine v1 concurrently. The lead consolidates findings and obtains the user's approval for the new system. Codex builds the storage layer. Claude Code builds the editor. They review each other's patches in separate review sessions. AGY exercises the integrated journey. Codex reviews any automated tests AGY writes. The Release Engineer prepares a candidate and asks before acting. The Learner offers a specific lesson for approval.

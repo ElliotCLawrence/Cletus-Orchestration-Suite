@@ -136,7 +136,7 @@ test('bounded task-manager handoff stays slice-scoped, preserves CURRENT.md, and
   const ledgerPath=path.join(folder,'run.json');
   const run=JSON.parse(fs.readFileSync(ledgerPath,'utf8'));
   const clear=host=>({seat:host,host,session:host,verdict:'clear',revision:'v1',evidence:'checks'});
-  run.design={revision:'v1',authors:[{host:'codex',session:'author'}],reviews:p.hosts.map(clear)};
+  run.design={revision:'v1',authors:[{host:'codex',session:'author'}],reviewers:3,panel:p.hosts,panelReason:'new system',reviews:p.hosts.map(clear)};
   run.workers=Array.from({length:6},(_,i)=>({host:'agy',role:i===0?'task-manager':'builder',status:'working'}));
   run.runCap={maxWorkers:7,approval:'User raised run cap to 7 in D2'};
   fs.writeFileSync(ledgerPath,JSON.stringify(run,null,2)+'\n');

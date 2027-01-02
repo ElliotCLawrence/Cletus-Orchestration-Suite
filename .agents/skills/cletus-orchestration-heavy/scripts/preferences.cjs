@@ -8,7 +8,7 @@ const options={
   activation:['ask','explicit','automatic'],
   execution:['adaptive','solo','pair','team','full'],
   strategy:['adaptive','balanced','economy','quality'],
-  designReview:['all','independent'],
+  designReview:['recommended','all','independent'],
   codeReview:['platform','model','independent'],
   visibility:['tabs','split','background']
 };

@@ -144,7 +144,7 @@ The [role preferences](../.agents/skills/cletus-orchestration-heavy/config/model
 ```sh
 node .agents/skills/cletus-orchestration-heavy/scripts/plan.cjs builder
 node .agents/skills/cletus-orchestration-heavy/scripts/plan.cjs reviewer --authors codex,claude
-node .agents/skills/cletus-orchestration-heavy/scripts/plan.cjs design-review
+node .agents/skills/cletus-orchestration-heavy/scripts/plan.cjs design-review --reviewers 2 --authors claude # recommended setting, two or more platforms
 ```
 
 By default on Herdr desktop, the lead opens [a named tab for each new worker](../.agents/skills/cletus-orchestration-heavy/references/worker-tabs.md) in its verified space, preserving focus. Use the wizard to select split panes or background workers. This controls launches through the skill. It does not change the app globally or move existing sessions.
@@ -166,7 +166,7 @@ The lead can assign multiple roles to one host where independence permits. Each 
 ## Decisions and approvals
 
 1. **Project location.** The lead suggests `~/git/<project-name>` and waits for your choice before creating files or starting workers. Existing projects stay in place.
-2. **Design.** With the default profile, Codex checks implementation and tests, Claude Code examines architecture and requirements, and Antigravity traces user journeys and end-to-end behavior. Each independently reviews the same design version. If a platform is unavailable, the lead completes available reviews and asks whether to wait or waive that review for this version.
+2. **Design.** The designer recommends one to three reviewers depending on the risk, and the lead confirms it. Codex usually checks implementation and tests, Claude Code architecture and requirements, and Antigravity user journeys and end-to-end behavior. Each independently reviews the same design version. Set `designReview` to `all` to always use every platform. If a platform is unavailable, the lead completes available reviews and asks whether to wait or waive that review for this version.
 3. **Implementation.** New systems and major architecture or UX changes require your approval before coding. Every patch, including fixes and automated tests, by default needs review by a platform that did not write it. See the [review protocol](../.agents/skills/cletus-orchestration-heavy/references/review.md).
 4. **Verification.** The tester checks the integrated revision. A worker appearing idle does not prove its tests finished. The lead records missing coverage.
 5. **Release and learning.** The team prepares a release and asks before merging, pushing, opening a PR, tagging, publishing, or deploying. The Learner asks before writing persistent memory.

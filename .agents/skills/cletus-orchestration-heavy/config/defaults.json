@@ -6,7 +6,7 @@
   "execution": "adaptive",
   "strategy": "adaptive",
   "maxWorkers": 4,
-  "designReview": "all",
+  "designReview": "recommended",
   "codeReview": "platform",
   "visibility": "tabs",
   "handoff": {"prefer":30,"prepare":20,"transfer":10,"workers":"automatic","lead":"ask","frequency":"milestones"}

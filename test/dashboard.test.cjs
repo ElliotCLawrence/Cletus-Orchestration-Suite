@@ -93,7 +93,7 @@ test('missing project and piped watch fail safely without initialization',t=>{
 test('dashboard displays approved runCap, flags unapproved raises and enforces narrow runCap',t=>{
   const {root,run,ledger}=fixture(t);
   const clear=host=>({seat:host,host,session:host,verdict:'clear',revision:'v1',evidence:'ok'});
-  run.design={revision:'v1',authors:[{host:'codex',session:'a1'}],reviews:prefs.hosts.map(clear)};
+  run.design={revision:'v1',authors:[{host:'codex',session:'a1'}],reviewers:3,panel:prefs.hosts,panelReason:'new system',reviews:prefs.hosts.map(clear)};
   run.workers=Array.from({length:5},(_,i)=>({host:'agy',role:i===0?'task-manager':'builder',status:'working'}));
   run.runCap={maxWorkers:7,approval:'User approved cap 7 in D2'};
   fs.writeFileSync(ledger,JSON.stringify(run));

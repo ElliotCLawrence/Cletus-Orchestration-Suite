@@ -24,7 +24,7 @@ function demo(now){
   const p=prefs.projectPolicy(prefs.defaults);
   const stamp=new Date(now).toISOString();
   const run={policy:p,project:'Recipe Manager',
-    design:{revision:'v2',authors:[{host:'claude',session:'d1'}],
+    design:{revision:'v2',authors:[{host:'claude',session:'d1'}],reviewers:p.platforms.length,panel:p.platforms,panelReason:'demo',
       reviews:p.platforms.map(host=>({host,seat:host,session:host,revision:'v2',verdict:'clear',evidence:'demo'}))},
     patches:[],workers:[
       {host:'claude',role:'Designer',ticket:'D1',status:'closed',task:'Recipe editor'},

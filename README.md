@@ -163,7 +163,7 @@ See [the skill](.agents/skills/cletus-orchestration-efficient/SKILL.md) for its 
 
 ## Cletus Orchestration Heavy: a lead agent runs it
 
-A lead agent runs a team in Herdr, which suits work where the plan will change as you learn more. By default, the team reviews one technical design from three perspectives, has each patch reviewed by a different AI and brings release decisions back to you.
+A lead agent runs a team in Herdr, which suits work where the plan will change as you learn more. By default, the designer recommends how many AIs should review the technical design, based on the risk. The team also has each patch reviewed by a different AI and brings release decisions back to you.
 
 <img src="docs/how-my-ai-team-works.png" width="460" alt="A person asks for a recipe app. One AI coordinates design, building and testing. A shared notebook lets another AI pick up the work when the first reaches its usage limit.">
 

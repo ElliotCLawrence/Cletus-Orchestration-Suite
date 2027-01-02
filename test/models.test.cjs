@@ -72,7 +72,7 @@ test('desktop planner accepts local alphanumeric lead addresses and rejects remo
 });
 
 test('one tab per independent design seat and no substitute for missing hosts',()=>{
-  const input={...fixture(),request:{role:'design-review',run:{explicit:true,active:0}}};
+  const input={...fixture(),request:{role:'design-review',reviewers:3,panel:['codex','claude','agy'],run:{explicit:true,active:0}}};
   assert.throws(()=>tab(input));
   const tabs=['codex','claude','agy'].map(seat=>{
     const {payload}=tab({...input,seat});
@@ -158,10 +158,11 @@ test('verified preferences never override host choice, capacity, or independence
 });
 
 test('design panel keeps all three distinct hosts, and reports missing slots',()=>{
-  const panel=plan({role:'design-review'});
+  const all={...settings.defaults,designReview:'all'};
+  const panel=plan({role:'design-review'},policy,now,all);
   assert.deepEqual(panel.assignments.map(a=>a.host),['codex','claude','agy']);
   assert.equal(panel.assignments[2].model,'gemini-4-neon');
-  const partial=plan({role:'design-review',signals:signals({agy:{available:false}})},policy,now);
+  const partial=plan({role:'design-review',signals:signals({agy:{available:false}})},policy,now,all);
   assert.equal(partial.assignments.length,2);
   assert.equal(partial.blocked[0].host,'agy');
   assert.throws(()=>pick({role:'design-review',host:'codex'}));

@@ -8,7 +8,7 @@ For a small change, provide the problem and acceptance example, proposed change 
 4. **Architecture.** Show components and data flow, storage, ownership and trust boundaries. Explain the stack choice and rejected alternatives. Specify interfaces with example inputs, outputs, errors and compatibility expectations.
 5. **Delivery.** List tickets with dependencies, file boundaries, shared contracts, acceptance IDs and test owners. Identify migrations, rollout, observability and recovery where relevant.
 6. **Verification.** Map each criterion to a check, owner, fixture and expected evidence. Flag missing harnesses before assigning implementation.
-7. **Decisions.** List assumptions, risks, unresolved choices, recommendation and reviewer findings. Ask the user about consequential open decisions before committing to them.
+7. **Decisions.** List assumptions, risks, unresolved choices, recommendation, recommended number of reviewers with the reason, and reviewer findings. Ask the user about consequential open decisions before committing to them.
 
 Example trace
 

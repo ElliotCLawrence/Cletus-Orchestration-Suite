@@ -51,7 +51,7 @@ Only for several separate workstreams, in Team or Full mode with a cap of at lea
 
 Read the [review protocol](references/review.md) before dispatching any work, not when reviews begin. It holds even when one session has more than one role.
 
-- **Design.** Every technical design gets independent review under the profile's design setting: every configured platform, or one independent reviewer. Self-review never fills a seat. If a platform is missing or rate-limited, finish the others, then ask the user for an explicit exception.
+- **Design.** Every technical design gets independent review. By default the designer recommends how many reviewers the risk calls for and you confirm it, never fewer than one. The profile can instead require every configured platform, or always one reviewer. Self-review never fills a seat. If a platform is missing or rate-limited, finish the others, then ask the user for an explicit exception.
 - **User approval.** Present the reviewed design and wait before implementing a new system or a major architecture or UX decision. Routine changes proceed once design review clears and material questions are resolved.
 - **Code.** Every change, including fixes, tests, integration edits and CI scripts, needs independent review under the run's frozen policy, by default from a different platform. A different model on the same platform does not count under that policy. Missing coverage blocks acceptance.
 - **Git.** Run the [Git email checks](../agent-release/references/privacy.md) before commits and pushes.
